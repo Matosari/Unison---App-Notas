@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white text-center">
+                <h2 class="mb-0">Bienvenido al Administrador de Notas</h2>
+            </div>
+            <div class="card-body text-center">
+                <div class="mb-4">
+                    <img src="static/logo-unison.jpg" 
+                         alt="Logo Universidad de Sonora" 
+                         class="img-fluid" 
+                         style="max-height: 150px;">
+                </div>
+                <h3 class="text-primary">Universidad de Sonora</h3>
+                <p class="lead">Sistema de gestión de notas académicas</p>
+                
+                <div class="row mt-4">
+                    <div class="col-md-6 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <i class="bi bi-journal-text display-4 text-info"></i>
+                                <h5 class="card-title">Ver Todas las Notas</h5>
+                                <p class="card-text">Revisa y gestiona todas tus notas guardadas.</p>
+                                <a href="{{ url_for('listar_notas') }}" class="btn btn-info">
+                                    <i class="bi bi-list-ul"></i> Ver Notas
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <i class="bi bi-plus-circle display-4 text-success"></i>
+                                <h5 class="card-title">Crear Nueva Nota</h5>
+                                <p class="card-text">Agrega una nueva nota al sistema.</p>
+                                <a href="{{ url_for('crear_nota') }}" class="btn btn-success">
+                                    <i class="bi bi-plus-lg"></i> Crear Nota
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">📊 Estadísticas Rápidas</h5>
+                            <div class="row text-center">
+                                <div class="col-6">
+                                    <h4 class="text-primary">{{ total_notas }}</h4>
+                                    <small class="text-muted">Notas Totales</small>
+                                </div>
+                                <div class="col-6">
+                                    <h4 class="text-success">100%</h4>
+                                    <small class="text-muted">Disponible</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Editar Nota - Administrador de Notas{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-warning text-dark d-flex justify-content-between align-items-center">
+                <h3 class="mb-0"><i class="bi bi-pencil"></i> Editar Nota</h3>
+                <a href="{{ url_for('listar_notas') }}" class="btn btn-dark btn-sm">
+                    <i class="bi bi-arrow-left"></i> Volver a la Lista
+                </a>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('editar_nota', id=nota.id) }}">
+                    <!-- Campo para el título -->
+                    <div class="mb-3">
+                        <label for="titulo" class="form-label">Título de la nota</label>
+                        <input type="text" 
+                               class="form-control form-control-lg" 
+                               id="titulo" 
+                               name="titulo"
+                               value="{{ nota.titulo }}"
+                               placeholder="Ingresa el título de la nota"
+                               required
+                               maxlength="100">
+                        <div class="form-text">Escribe un título descriptivo para tu nota (máximo 100 caracteres).</div>
+                    </div>
+
+                    <!-- Campo para el contenido -->
+                    <div class="mb-4">
+                        <label for="contenido" class="form-label">Contenido de la nota</label>
+                        <textarea class="form-control" 
+                                  id="contenido" 
+                                  name="contenido"
+                                  rows="8" 
+                                  placeholder="Escribe el contenido de tu nota aquí..."
+                                  required>{{ nota.contenido }}</textarea>
+                        <div class="form-text">Puedes incluir texto, listas, o cualquier información importante.</div>
+                    </div>
+
+                    <!-- Información de la nota -->
+                    <div class="alert alert-info">
+                        <small>
+                            <i class="bi bi-info-circle"></i>
+                            <strong>Información:</strong> Esta nota fue creada con el ID #{{ nota.id }}.
+                        </small>
+                    </div>
+
+                    <!-- Botones -->
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{{ url_for('listar_notas') }}" class="btn btn-secondary me-md-2">
+                            <i class="bi bi-x-circle"></i> Cancelar
+                        </a>
+                        <button type="submit" class="btn btn-warning">
+                            <i class="bi bi-check-circle"></i> Actualizar Nota
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Acciones adicionales -->
+        <div class="card mt-3">
+            <div class="card-body">
+                <h5 class="card-title text-danger"><i class="bi bi-exclamation-triangle"></i> Zona de peligro</h5>
+                <p class="card-text">Si deseas eliminar esta nota permanentemente, haz clic en el botón de abajo.</p>
+                <a href="{{ url_for('eliminar_nota', id=nota.id) }}" 
+                   class="btn btn-danger btn-sm"
+                   onclick="return confirm('¿Estás seguro de que quieres eliminar permanentemente esta nota? Esta acción no se puede deshacer.')">
+                    <i class="bi bi-trash"></i> Eliminar Nota Permanentemente
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
